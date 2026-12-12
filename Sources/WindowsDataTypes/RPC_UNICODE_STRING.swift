@@ -35,4 +35,10 @@ public struct RPC_UNICODE_STRING {
     /// Buffer: A pointer to a string buffer. If MaximumLength is greater than zero, the buffer MUST
     /// contain a non-null value.
     public var buffer: String
+
+    public init(length: UInt16, maximumLength: UInt16, buffer: String) {
+        self.length = length
+        self.maximumLength = maximumLength
+        self.buffer = buffer
+    }
 }

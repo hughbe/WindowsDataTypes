@@ -88,10 +88,36 @@ public struct EVENT_HEADER {
             /// UserTime: Elapsed execution time for user-mode instructions, in CPU time units. For private
             /// sessions, the value in the ProcessorTime member can be used instead.
             public var userTime: UInt32
+
+            public init(kernelTime: UInt32, userTime: UInt32) {
+                self.kernelTime = kernelTime
+                self.userTime = userTime
+            }
         }
         
+        /// KernelTime and UserTime, which share ProcessorTime's 8 bytes: KernelTime is the first 4
+        /// (the low half), UserTime the second.
         public var publicSession: PublicSession  {
-            return reinterpret_cast(processorTime, to: PublicSession.self)
+            return PublicSession(kernelTime: UInt32(truncatingIfNeeded: processorTime),
+                                 userTime: UInt32(truncatingIfNeeded: processorTime >> 32))
         }
+
+        public init(processorTime: UInt64) {
+            self.processorTime = processorTime
+        }
+    }
+
+    public init(size: UInt16, headerType: UInt16, flags: EVENT_HEADER_FLAG, eventProperty: EVENT_HEADER_PROPERTY, threadId: UInt32, processId: UInt32, timeStamp: LARGE_INTEGER, providerId: GUID, eventDescriptor: EVENT_DESCRIPTOR, timeUnion: TimeUnion, activityId: GUID) {
+        self.size = size
+        self.headerType = headerType
+        self.flags = flags
+        self.eventProperty = eventProperty
+        self.threadId = threadId
+        self.processId = processId
+        self.timeStamp = timeStamp
+        self.providerId = providerId
+        self.eventDescriptor = eventDescriptor
+        self.timeUnion = timeUnion
+        self.activityId = activityId
     }
 }

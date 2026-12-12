@@ -47,4 +47,14 @@ public struct EVENT_DESCRIPTOR {
     /// group. An event can belong to one or more groups. The keyword can contain one or more
     /// provider-defined keywords, standard keywords, or both.
     public var keyword: UInt64
+
+    public init(id: UInt16, version: UInt8, channel: UInt8, level: UInt8, opcode: UInt8, task: UInt16, keyword: UInt64) {
+        self.id = id
+        self.version = version
+        self.channel = channel
+        self.level = level
+        self.opcode = opcode
+        self.task = task
+        self.keyword = keyword
+    }
 }

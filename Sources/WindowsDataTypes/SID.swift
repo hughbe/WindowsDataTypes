@@ -27,13 +27,15 @@ import DataStream
 /// [MS-DTYP] 2.4.2.2 SID--Packet Representation
 /// This is a packet representation of the SID type (as specified in section 2.4.2) for use by block protocols. Multiple-byte fields are transmitted on
 /// the wire with an endianness specified by the protocol in question.
-public struct SID {
+public struct SID: Hashable, CustomStringConvertible {
     public var revision: UInt8
     public var subAuthorityCount: UInt8
     public var identifierAuthority: SID_IDENTIFIER_AUTHORITY
     public var subAuthority: [UInt32]
     
+    /// `subAuthority` holds at most 15 values.
     public init(identifierAuthority: SID_IDENTIFIER_AUTHORITY, subAuthority: [UInt32]) {
+        precondition(subAuthority.count <= 15, "A SID has at most 15 sub-authorities, not \(subAuthority.count)")
         self.revision = 0x01
         self.subAuthorityCount = UInt8(subAuthority.count)
         self.identifierAuthority = identifierAuthority
@@ -43,6 +45,9 @@ public struct SID {
     public init(dataStream: inout DataStream, endianess: Endianess) throws {
         /// Revision (1 byte): An 8-bit unsigned integer that specifies the revision level of the SID. This value MUST be set to 0x01.
         self.revision = try dataStream.read()
+        if self.revision != 0x01 {
+            throw WindowsDataTypesError.corrupted
+        }
         
         /// SubAuthorityCount (1 byte): An 8-bit unsigned integer that specifies the number of elements in the SubAuthority array. The maximum
         /// number of elements allowed is 15.
@@ -65,5 +70,25 @@ public struct SID {
         }
         
         self.subAuthority = subAuthority
+    }
+
+    /// [MS-DTYP] 2.4.2.1 SID String Format Syntax, for example `S-1-5-32-544`. The identifier
+    /// authority is decimal below 2^32 and `0x` followed by 12 hexadecimal digits otherwise.
+    public var description: String {
+        var result = "S-\(revision)-"
+        let authority = identifierAuthority.rawValue
+        if authority < 1 << 32 {
+            result += String(authority)
+        } else {
+            let hex = String(authority, radix: 16, uppercase: true)
+            result += "0x" + String(repeating: "0", count: 12 - hex.count) + hex
+        }
+
+        for value in subAuthority {
+            result += "-"
+            result += String(value)
+        }
+
+        return result
     }
 }

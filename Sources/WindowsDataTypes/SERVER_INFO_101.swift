@@ -66,4 +66,13 @@ public struct SERVER_INFO_101 {
     /// sv101_comment: A pointer to a null-terminated Unicode UTF-16 string that specifies a comment
     /// that describes the server.
     public var sv101_comment: String
+
+    public init(sv101_platform_id: PLATFORM_ID, sv101_name: String, sv101_version_major: UInt32, sv101_version_minor: UInt32, sv101_version_type: SV_TYPE, sv101_comment: String) {
+        self.sv101_platform_id = sv101_platform_id
+        self.sv101_name = sv101_name
+        self.sv101_version_major = sv101_version_major
+        self.sv101_version_minor = sv101_version_minor
+        self.sv101_version_type = sv101_version_type
+        self.sv101_comment = sv101_comment
+    }
 }

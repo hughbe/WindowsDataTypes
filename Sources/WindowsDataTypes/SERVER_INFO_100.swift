@@ -25,4 +25,9 @@ public struct SERVER_INFO_100 {
     /// sv100_name: A pointer to a null-terminated Unicode UTF-16 Internet host name or NetBIOS
     /// host name of a server.
     public var sv100_name: String
+
+    public init(sv100_platform_id: PLATFORM_ID, sv100_name: String) {
+        self.sv100_platform_id = sv100_platform_id
+        self.sv100_name = sv100_name
+    }
 }
