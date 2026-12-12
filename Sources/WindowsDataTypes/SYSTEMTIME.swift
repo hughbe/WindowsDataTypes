@@ -24,7 +24,7 @@ import DataStream
 ///  WORD wMilliseconds;
 /// } SYSTEMTIME,
 /// *PSYSTEMTIME;
-public struct SYSTEMTIME {
+public struct SYSTEMTIME: Hashable {
     public var wYear: UInt16
     public var wMonth: UInt16
     public var wDayOfWeek: UInt16
@@ -52,6 +52,7 @@ public struct SYSTEMTIME {
         self.wMilliseconds = wMilliseconds
     }
     
+    @inlinable
     public init(dataStream: inout DataStream) throws {
         self.wYear = try dataStream.read(endianess: .littleEndian)
         self.wMonth = try dataStream.read(endianess: .littleEndian)

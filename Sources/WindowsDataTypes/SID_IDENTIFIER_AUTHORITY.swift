@@ -11,11 +11,25 @@ import DataStream
 /// The following types are used to specify structures that are specific to the Windows security model.
 /// [MS-DTYP] 2.4.1 SID_IDENTIFIER_AUTHORITY
 /// The SID_IDENTIFIER_AUTHORITY structure represents the top-level authority of a security identifier (SID).
-public struct SID_IDENTIFIER_AUTHORITY {
+public struct SID_IDENTIFIER_AUTHORITY: Hashable {
     public let value: (UInt8, UInt8, UInt8, UInt8, UInt8, UInt8)
     
     public init(value: (UInt8, UInt8, UInt8, UInt8, UInt8, UInt8)) {
         self.value = value
+    }
+
+    /// The six bytes as one number, the first byte most significant: {0,0,0,0,0,5} is 5.
+    public var rawValue: UInt64 {
+        let (b0, b1, b2, b3, b4, b5) = value
+        return UInt64(b0) << 40 | UInt64(b1) << 32 | UInt64(b2) << 24 | UInt64(b3) << 16 | UInt64(b4) << 8 | UInt64(b5)
+    }
+
+    public static func == (lhs: SID_IDENTIFIER_AUTHORITY, rhs: SID_IDENTIFIER_AUTHORITY) -> Bool {
+        return lhs.rawValue == rhs.rawValue
+    }
+
+    public func hash(into hasher: inout Hasher) {
+        hasher.combine(rawValue)
     }
     
     public init(dataStream: inout DataStream) throws {

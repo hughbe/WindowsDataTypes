@@ -30,20 +30,34 @@ public struct OBJECT_TYPE_LIST {
     /// in section 2.5.3.2.
     public var remaining: ACCESS_MASK
     
-    /// ObjectType: A pointer to the GUID for the object or sub-object.
-    public var objectType: UnsafeMutablePointer<GUID>
+    /// ObjectType: A pointer to the GUID for the object or sub-object. Held here as the GUID itself.
+    public var objectType: GUID
     
-    public enum ACCESS: UInt16 {
+    /// A level from 0 to 4. Levels 3 and 4 have no name of their own, so this is a struct rather
+    /// than an enum.
+    public struct ACCESS: RawRepresentable, Hashable {
+        public let rawValue: UInt16
+
+        public init(rawValue: UInt16) {
+            self.rawValue = rawValue
+        }
+
         /// ACCESS_OBJECT_GUID 0x0 Indicates the object itself at level zero.
-        case objectGuid = 0x0
+        public static let objectGuid = ACCESS(rawValue: 0x0)
         
         /// ACCESS_PROPERTY_SET_GUID 0x1 Indicates a property set at level one.
-        case propertySetGuid = 0x1
+        public static let propertySetGuid = ACCESS(rawValue: 0x1)
         
         /// ACCESS_PROPERTY_GUID 0x2 Indicates a property at level two.
-        case propertyGuid = 0x2
+        public static let propertyGuid = ACCESS(rawValue: 0x2)
         
         /// ACCESS_MAX_LEVEL 0x4 Maximum level.
-        case maxLevel = 0x4
+        public static let maxLevel = ACCESS(rawValue: 0x4)
+    }
+
+    public init(level: ACCESS, remaining: ACCESS_MASK, objectType: GUID) {
+        self.level = level
+        self.remaining = remaining
+        self.objectType = objectType
     }
 }

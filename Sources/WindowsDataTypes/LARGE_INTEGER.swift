@@ -5,6 +5,7 @@
 //  Created by Hugh Bellamy on 06/10/2020.
 //
 
+import DataStream
 import Foundation
 
 /// [MS-DTYP] 2.3 Common Data Structures
@@ -17,4 +18,13 @@ import Foundation
 /// *PLARGE_INTEGER;
 public struct LARGE_INTEGER {
     public var rawValue: Int64
+
+    public init(rawValue: Int64) {
+        self.rawValue = rawValue
+    }
+
+    @inlinable
+    public init(dataStream: inout DataStream) throws {
+        self.rawValue = try dataStream.read(endianess: .littleEndian)
+    }
 }

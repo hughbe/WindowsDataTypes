@@ -20,4 +20,9 @@ public struct MULTI_SZ {
     
     /// nChar: The length, in characters, including the two terminating nulls.
     public var nChar: UInt32
+
+    public init(value: String, nChar: UInt32) {
+        self.value = value
+        self.nChar = nChar
+    }
 }
