@@ -19,7 +19,7 @@ import Foundation
 ///  WCHAR* Buffer;
 /// } RPC_UNICODE_STRING,
 /// *PRPC_UNICODE_STRING;
-public struct RPC_UNICODE_STRING {
+public struct RPC_UNICODE_STRING: Sendable {
     /// Length: The length, in bytes, of the string pointed to by the Buffer member, not including the
     /// terminating null character if any. The length MUST be a multiple of 2. The length SHOULD equal
     /// the entire size of the Buffer, in which case there is no terminating null character. Any method

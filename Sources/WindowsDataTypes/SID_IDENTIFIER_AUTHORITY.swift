@@ -11,7 +11,7 @@ import DataStream
 /// The following types are used to specify structures that are specific to the Windows security model.
 /// [MS-DTYP] 2.4.1 SID_IDENTIFIER_AUTHORITY
 /// The SID_IDENTIFIER_AUTHORITY structure represents the top-level authority of a security identifier (SID).
-public struct SID_IDENTIFIER_AUTHORITY: Hashable {
+public struct SID_IDENTIFIER_AUTHORITY: Hashable, Sendable {
     public let value: (UInt8, UInt8, UInt8, UInt8, UInt8, UInt8)
     
     public init(value: (UInt8, UInt8, UInt8, UInt8, UInt8, UInt8)) {

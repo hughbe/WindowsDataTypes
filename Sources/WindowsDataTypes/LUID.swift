@@ -19,7 +19,7 @@ import Foundation
 ///  LONG HighPart;
 /// } LUID,
 /// *PLUID;
-public struct LUID {
+public struct LUID: Sendable {
     /// LowPart: The low-order bits of the structure.
     public var lowPart: UInt32
     

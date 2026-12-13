@@ -15,7 +15,7 @@ import DataStream
 /// additional details about the structure and possible values, see [MS-LCID].
 /// This type is declared as follows:
 /// typedef DWORD LCID;
-public struct LCID {
+public struct LCID: Sendable {
     public var rawValue: UInt32
 
     public init(rawValue: UInt32) {

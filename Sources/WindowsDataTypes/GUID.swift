@@ -14,7 +14,7 @@ import DataStream
 /// of a GUID, as described in the following sections.
 /// [MS-DTYP] 2.3.4.2 GUID--Packet Representation
 /// The packet version is used within block protocols. The following diagram represents a GUID as an opaque sequence of bytes.
-public struct GUID: CustomStringConvertible, Hashable {
+public struct GUID: CustomStringConvertible, Hashable, Sendable {
     /// Data1 (4 bytes): The value of the Data1 member (section 2.3.4), in little-endian byte order.
     public var data1: UInt32
 

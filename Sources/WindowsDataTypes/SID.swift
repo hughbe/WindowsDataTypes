@@ -27,7 +27,7 @@ import DataStream
 /// [MS-DTYP] 2.4.2.2 SID--Packet Representation
 /// This is a packet representation of the SID type (as specified in section 2.4.2) for use by block protocols. Multiple-byte fields are transmitted on
 /// the wire with an endianness specified by the protocol in question.
-public struct SID: Hashable, CustomStringConvertible {
+public struct SID: Hashable, CustomStringConvertible, Sendable {
     public var revision: UInt8
     public var subAuthorityCount: UInt8
     public var identifierAuthority: SID_IDENTIFIER_AUTHORITY

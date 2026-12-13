@@ -21,7 +21,7 @@
 /// *PEVENT_DESCRIPTOR,
 /// *PCEVENT_DESCRIPTOR;
 /// This structure represents an event defined in a manifest and is included in the EVENT_HEADER structure.
-public struct EVENT_DESCRIPTOR {
+public struct EVENT_DESCRIPTOR: Sendable {
     /// Id: The event identifier.
     public var id: UInt16
     

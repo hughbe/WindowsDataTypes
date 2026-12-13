@@ -18,7 +18,7 @@ import Foundation
 /// } SERVER_INFO_100,
 /// *PSERVER_INFO_100,
 /// *LPSERVER_INFO_100;
-public struct SERVER_INFO_100 {
+public struct SERVER_INFO_100: Sendable {
     /// sv100_platform_id: Specifies the information level to use for platform-specific information.
     public var sv100_platform_id: PLATFORM_ID
     

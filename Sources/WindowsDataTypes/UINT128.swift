@@ -17,7 +17,7 @@ import DataStream
 ///  UINT64 upper;
 /// } UINT128,
 /// *PUINT128;
-public struct UINT128 {
+public struct UINT128: Sendable {
     public var lower: UInt64
     public var upper: UInt64
 

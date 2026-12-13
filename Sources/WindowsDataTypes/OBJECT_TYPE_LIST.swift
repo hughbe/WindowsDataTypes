@@ -19,7 +19,7 @@ import Foundation
 ///  GUID* ObjectType;
 /// } OBJECT_TYPE_LIST,
 /// *POBJECT_TYPE_LIST;
-public struct OBJECT_TYPE_LIST {
+public struct OBJECT_TYPE_LIST: Sendable {
     /// Level: Specifies the level of the object type in the hierarchy of an object and its sub-objects. Level
     /// zero indicates the object itself. Level one indicates a sub-object of the object, such as a property
     /// set. Level two indicates a sub-object of the level one sub-object, such as a property. There can be
@@ -35,7 +35,7 @@ public struct OBJECT_TYPE_LIST {
     
     /// A level from 0 to 4. Levels 3 and 4 have no name of their own, so this is a struct rather
     /// than an enum.
-    public struct ACCESS: RawRepresentable, Hashable {
+    public struct ACCESS: RawRepresentable, Hashable, Sendable {
         public let rawValue: UInt16
 
         public init(rawValue: UInt16) {

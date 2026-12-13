@@ -14,7 +14,7 @@
 ///  wchar_t* Value;
 ///  DWORD nChar;
 /// } MULTI_SZ;
-public struct MULTI_SZ {
+public struct MULTI_SZ: Sendable {
     /// Value: A data buffer, which is a string literal containing multiple null-terminated strings serially.
     public var value: String
     
