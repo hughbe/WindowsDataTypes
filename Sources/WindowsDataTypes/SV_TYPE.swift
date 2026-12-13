@@ -5,7 +5,7 @@
 //  Created by Hugh Bellamy on 06/10/2020.
 //
 
-public struct SV_TYPE: OptionSet {
+public struct SV_TYPE: OptionSet, Sendable {
     public let rawValue: UInt32
     
     public init(rawValue: UInt32) {

@@ -5,7 +5,7 @@
 //  Created by Hugh Bellamy on 06/10/2020.
 //
 
-public enum PLATFORM_ID: UInt32 {
+public enum PLATFORM_ID: UInt32, Sendable {
     /// PLATFORM_ID_DOS 300
     case dos = 300
     

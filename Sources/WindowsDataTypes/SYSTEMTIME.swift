@@ -24,7 +24,7 @@ import DataStream
 ///  WORD wMilliseconds;
 /// } SYSTEMTIME,
 /// *PSYSTEMTIME;
-public struct SYSTEMTIME: Hashable {
+public struct SYSTEMTIME: Hashable, Sendable {
     public var wYear: UInt16
     public var wMonth: UInt16
     public var wDayOfWeek: UInt16

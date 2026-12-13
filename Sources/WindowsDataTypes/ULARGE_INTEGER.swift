@@ -16,7 +16,7 @@ import Foundation
 ///  unsigned __int64 QuadPart;
 /// } ULARGE_INTEGER,
 /// *PULARGE_INTEGER;
-public struct ULARGE_INTEGER {
+public struct ULARGE_INTEGER: Sendable {
     public var rawValue: UInt64
 
     public init(rawValue: UInt64) {

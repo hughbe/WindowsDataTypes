@@ -6,7 +6,7 @@
 //
 
 /// A set of flags: a value can have more than one.
-public struct EVENT_HEADER_PROPERTY: OptionSet, Hashable {
+public struct EVENT_HEADER_PROPERTY: OptionSet, Hashable, Sendable {
     public let rawValue: UInt16
 
     public init(rawValue: UInt16) {

@@ -11,7 +11,7 @@ import Foundation
 /// [MS-DTYP] 2.3.3 FILETIME
 /// The FILETIME structure is a 64-bit value that represents the number of 100-nanosecond intervals that
 /// have elapsed since January 1, 1601, Coordinated Universal Time (UTC).
-public struct FILETIME: CustomStringConvertible, Hashable {
+public struct FILETIME: CustomStringConvertible, Hashable, Sendable {
     /// dwLowDateTime: A 32-bit unsigned integer that contains the low-order bits of the file time.
     public var dwLowDateTime: UInt32
     

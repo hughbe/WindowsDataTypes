@@ -16,7 +16,7 @@ import Foundation
 ///  signed __int64 QuadPart;
 /// } LARGE_INTEGER,
 /// *PLARGE_INTEGER;
-public struct LARGE_INTEGER {
+public struct LARGE_INTEGER: Sendable {
     public var rawValue: Int64
 
     public init(rawValue: Int64) {

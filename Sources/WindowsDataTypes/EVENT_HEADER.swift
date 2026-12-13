@@ -34,7 +34,7 @@
 /// example, if Event A and Event B are consecutively logged by the same thread and they have CPU
 /// usage numbers 150 and 175, then the activity that was performed by that thread between events A
 /// and B cost 25 CPU time units (175 – 150).
-public struct EVENT_HEADER {
+public struct EVENT_HEADER: Sendable {
     /// Size: Size of the event record, in bytes.
     public var size: UInt16
     
@@ -77,10 +77,10 @@ public struct EVENT_HEADER {
     /// ActivityId: Identifier that relates two events.
     public var activityId: GUID
     
-    public struct TimeUnion {
+    public struct TimeUnion: Sendable {
         public var processorTime: UInt64
         
-        public struct PublicSession {
+        public struct PublicSession: Sendable {
             /// KernelTime: Elapsed execution time for kernel-mode instructions, in CPU time units. For private
             /// sessions, the value in the ProcessorTime member can be used instead.
             public var kernelTime: UInt32

@@ -27,7 +27,7 @@
 /// ACCESS_MASK passed as a parameter to the Access Check algorithm, as specified in section 2.5.3.2.
 /// typedef DWORD ACCESS_MASK;
 /// typedef ACCESS_MASK* PACCESS_MASK;
-public struct ACCESS_MASK: OptionSet {
+public struct ACCESS_MASK: OptionSet, Sendable {
     public let rawValue: UInt32
     
     public init(rawValue: UInt32) {
