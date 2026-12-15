@@ -33,7 +33,7 @@ final class FuzzTests: XCTestCase {
     }
 
     /// Every type that reads itself from a DataStream, and everything computed from it.
-    private static let parsers: [(String, (inout DataStream) throws -> Void)] = [
+    private static let parsers: [(String, @Sendable (inout DataStream) throws -> Void)] = [
         ("FILETIME", { _ = try FILETIME(dataStream: &$0).date.description }),
         ("FILETIME description", { _ = try FILETIME(dataStream: &$0).description }),
         ("SYSTEMTIME", { _ = try SYSTEMTIME(dataStream: &$0) }),

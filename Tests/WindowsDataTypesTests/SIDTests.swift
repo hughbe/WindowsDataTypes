@@ -43,8 +43,4 @@ final class SIDTests: XCTestCase {
             XCTAssertEqual(0, dataStream.remainingCount)
         }
     }
-
-    static var allTests = [
-        ("testInitDataStream", testInitDataStream),
-    ]
 }

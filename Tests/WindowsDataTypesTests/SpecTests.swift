@@ -211,25 +211,4 @@ final class SpecTests: XCTestCase {
             }
         }
     }
-
-    static var allTests = [
-        ("testGUIDPacketRepresentation", testGUIDPacketRepresentation),
-        ("testGUIDBigEndianFields", testGUIDBigEndianFields),
-        ("testGUIDInitializersAgree", testGUIDInitializersAgree),
-        ("testGUIDData4CanBeChanged", testGUIDData4CanBeChanged),
-        ("testGUIDDescriptionPadsEveryField", testGUIDDescriptionPadsEveryField),
-        ("testGUIDEquality", testGUIDEquality),
-        ("testGUIDNeedsSixteenBytes", testGUIDNeedsSixteenBytes),
-        ("testSIDStringForm", testSIDStringForm),
-        ("testSIDIdentifierAuthorityIsHexadecimalFrom2To32", testSIDIdentifierAuthorityIsHexadecimalFrom2To32),
-        ("testSIDRevisionMustBeOne", testSIDRevisionMustBeOne),
-        ("testSIDHasAtMostFifteenSubAuthorities", testSIDHasAtMostFifteenSubAuthorities),
-        ("testSIDBigEndianSubAuthorities", testSIDBigEndianSubAuthorities),
-        ("testSYSTEMTIME", testSYSTEMTIME),
-        ("testEventHeaderFlagsCombine", testEventHeaderFlagsCombine),
-        ("testEventHeaderTimeUnion", testEventHeaderTimeUnion),
-        ("testIntegerStructures", testIntegerStructures),
-        ("testObjectTypeListLevels", testObjectTypeListLevels),
-        ("testParsersThrowOnRandomInput", testParsersThrowOnRandomInput),
-    ]
 }

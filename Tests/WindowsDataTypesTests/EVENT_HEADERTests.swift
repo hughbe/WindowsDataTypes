@@ -11,8 +11,4 @@ final class EVENT_HEADERTests: XCTestCase {
         XCTAssertEqual(0x89ABCDEF, value.publicSession.kernelTime)
         XCTAssertEqual(0x01234567, value.publicSession.userTime)
     }
-
-    static var allTests = [
-        ("testUnions", testUnions),
-    ]
 }
