@@ -34,8 +34,4 @@ final class SendableTests: XCTestCase {
         requireSendable(ULARGE_INTEGER.self)
         requireSendable(WindowsDataTypesError.self)
     }
-
-    static var allTests = [
-        ("testPublicTypesAreSendable", testPublicTypesAreSendable),
-    ]
 }

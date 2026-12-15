@@ -68,13 +68,4 @@ final class FILETIMETests: XCTestCase {
         let date = filetime(UInt64.max).date
         XCTAssertGreaterThan(date.timeIntervalSince1970, 900_000_000_000)
     }
-
-    static var allTests = [
-        ("testReadsLittleEndianHalves", testReadsLittleEndianHalves),
-        ("testEpochs", testEpochs),
-        ("testKeepsFractionsOfASecond", testKeepsFractionsOfASecond),
-        ("testOneTickApart", testOneTickApart),
-        ("testBeforeTheReferenceDate", testBeforeTheReferenceDate),
-        ("testLargestValueDoesNotTrap", testLargestValueDoesNotTrap),
-    ]
 }
