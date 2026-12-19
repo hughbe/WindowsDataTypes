@@ -53,6 +53,10 @@ public struct GUID: CustomStringConvertible, Hashable, Sendable {
         self.data4Bits = data4Bits
     }
 
+    /// The GUID whose bytes are all zero, which Windows calls GUID_NULL. Storages and objects that have no class ID use
+    /// it.
+    public static let null = GUID(data1: 0, data2: 0, data3: 0, data4Bits: 0)
+
     /// `data4` must be 8 bytes.
     public init(_ data1: UInt32, _ data2: UInt16, _ data3: UInt16, _ data4: [UInt8]) {
         self.init(data1: data1, data2: data2, data3: data3, data4Bits: GUID.bits(data4))

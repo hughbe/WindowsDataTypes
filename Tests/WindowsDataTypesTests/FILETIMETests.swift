@@ -68,4 +68,32 @@ final class FILETIMETests: XCTestCase {
         let date = filetime(UInt64.max).date
         XCTAssertGreaterThan(date.timeIntervalSince1970, 900_000_000_000)
     }
+
+    func testFromDate() {
+        // The values in the tests above, converted back.
+        for rawValue: UInt64 in [0, 125_911_583_997_500_000, 134_415_169_020_481_234, 116_444_736_000_000_000] {
+            XCTAssertEqual(rawValue, FILETIME(filetime(rawValue).date).rawValue, "\(rawValue)")
+        }
+        XCTAssertEqual(116_444_736_000_000_000, FILETIME(Date(timeIntervalSince1970: 0)).rawValue)
+        XCTAssertEqual(FILETIME(rawValue: 42), filetime(42))
+    }
+
+    func testFromDatesOutsideTheRange() {
+        XCTAssertEqual(0, FILETIME(Date(timeIntervalSince1970: -20_000_000_000)).rawValue)
+        XCTAssertEqual(0, FILETIME(Date.distantPast).rawValue)
+        XCTAssertEqual(UInt64(Int64.max), FILETIME(Date(timeIntervalSince1970: 1e15)).rawValue)
+    }
+
+    func testWrite() throws {
+        var output = OutputDataStream()
+        filetime(0x0102_0304_0506_0708).write(to: &output)
+        XCTAssertEqual([0x08, 0x07, 0x06, 0x05, 0x04, 0x03, 0x02, 0x01], [UInt8](output.data))
+        var input = DataStream(output.data)
+        XCTAssertEqual(filetime(0x0102_0304_0506_0708), try FILETIME(dataStream: &input))
+    }
+
+    func testNullGUID() {
+        XCTAssertEqual("00000000-0000-0000-0000-000000000000", GUID.null.description)
+        XCTAssertEqual(GUID(0, 0, 0, [0, 0, 0, 0, 0, 0, 0, 0]), GUID.null)
+    }
 }
